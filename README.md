@@ -6,7 +6,7 @@ Dormitory Repair Requests is a system for managing repair requests in a student 
 |---|---|
 | **Author** | Zubyk Diana, IPZ-32 |
 | **Roles** | Resident, Technician |
-| **Main use case** | Create Repair Request |
+| **Main use case** | Submit Repair Request |
 | **Entity with a life cycle** | Repair Request: Submitted → Assigned → In Progress → Completed or Cancelled |
 | **External system** | Messenger Bot |
 
