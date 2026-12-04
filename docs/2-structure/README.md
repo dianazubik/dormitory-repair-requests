@@ -1,5 +1,4 @@
 # Lab 2 — Structure and data
-
 ## Class diagram (domain model)
 
 ```mermaid
@@ -18,7 +17,6 @@ classDiagram
     }
 
     class RepairRequest {
-        location
         description
         status : RepairRequestStatus
     }
@@ -26,6 +24,11 @@ classDiagram
     class RepairCategory {
         name
         description
+    }
+
+    class DormitoryLocation {
+        name
+        type
     }
 
     class RepairRequestStatus {
@@ -40,6 +43,7 @@ classDiagram
     Resident "1" -- "0..*" RepairRequest : submits
     Technician "0..1" -- "0..*" RepairRequest : handles
     RepairCategory "1" -- "0..*" RepairRequest : classifies
+    DormitoryLocation "1" -- "0..*" RepairRequest : concerns
     RepairRequest ..> RepairRequestStatus
 ```
 
@@ -48,11 +52,11 @@ How to read it:
 - A Resident submits zero or many RepairRequests; each RepairRequest is submitted by exactly one Resident.
 - A Technician handles zero or many RepairRequests; each RepairRequest is handled by zero or one Technician.
 - A RepairCategory classifies zero or many RepairRequests; each RepairRequest belongs to exactly one RepairCategory.
+- A DormitoryLocation concerns zero or many RepairRequests; each RepairRequest concerns exactly one DormitoryLocation.
 
 A rule that the diagram cannot show:
 
 - A Resident can create a RepairRequest only for their own dormitory room or a shared dormitory area. This rule will be enforced in the application code when a request is created.
-
 ## ERD
 
 ```mermaid
