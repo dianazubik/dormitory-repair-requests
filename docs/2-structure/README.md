@@ -5,31 +5,53 @@
 ```mermaid
 classDiagram
     direction LR
-    class FirstClass {
-        attributeOne
-        attributeTwo
+
+    class Resident {
+        name
+        phone
     }
-    class SecondClass {
-        attributeOne
-        status : SecondClassStatus
+
+    class Technician {
+        name
+        specialty
+        phone
     }
-    class SecondClassStatus {
+
+    class RepairRequest {
+        location
+        description
+        status : RepairRequestStatus
+    }
+
+    class RepairCategory {
+        name
+        description
+    }
+
+    class RepairRequestStatus {
         <<enumeration>>
-        StateOne
-        StateTwo
-        StateThree
-        StateFour
+        Submitted
+        Assigned
+        InProgress
+        Completed
+        Cancelled
     }
-    FirstClass "1" -- "0..*" SecondClass : verb
-    SecondClass ..> SecondClassStatus
+
+    Resident "1" -- "0..*" RepairRequest : submits
+    Technician "0..1" -- "0..*" RepairRequest : handles
+    RepairCategory "1" -- "0..*" RepairRequest : classifies
+    RepairRequest ..> RepairRequestStatus
 ```
 
 How to read it:
 
-- _TODO: one sentence for every association, in both directions. For example: "A Supervisor offers any number of
-  Topics; a topic has exactly one supervisor."_
+- A Resident submits zero or many RepairRequests; each RepairRequest is submitted by exactly one Resident.
+- A Technician handles zero or many RepairRequests; each RepairRequest is handled by zero or one Technician.
+- A RepairCategory classifies zero or many RepairRequests; each RepairRequest belongs to exactly one RepairCategory.
 
-A rule that the diagram cannot show: _TODO (if you have one)_
+A rule that the diagram cannot show:
+
+- A Resident can create a RepairRequest only for their own dormitory room or a shared dormitory area. This rule will be enforced in the application code when a request is created.
 
 ## ERD
 
