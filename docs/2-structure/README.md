@@ -61,16 +61,43 @@ A rule that the diagram cannot show:
 
 ```mermaid
 erDiagram
-    first_classes ||--o{ second_classes : verb
-    first_classes {
+    residents ||--o{ repair_requests : submits
+    technicians o|--o{ repair_requests : handles
+    repair_categories ||--o{ repair_requests : classifies
+    dormitory_locations ||--o{ repair_requests : concerns
+
+    residents {
         integer id PK
-        text attribute_one
-        text attribute_two
+        text name
+        text phone
     }
-    second_classes {
+
+    technicians {
         integer id PK
-        integer first_class_id FK
-        text attribute_one
+        text name
+        text specialty
+        text phone
+    }
+
+    repair_categories {
+        integer id PK
+        text name
+        text description
+    }
+
+    dormitory_locations {
+        integer id PK
+        text name
+        text type
+    }
+
+    repair_requests {
+        integer id PK
+        integer resident_id FK
+        integer technician_id FK
+        integer repair_category_id FK
+        integer dormitory_location_id FK
+        text description
         text status
     }
 ```
@@ -79,11 +106,17 @@ erDiagram
 
 | In the class diagram | In the ERD | Rule used |
 |---|---|---|
-| class `FirstClass` | table `first_classes` | a class becomes a table; its name is plural and lower-case |
-| `FirstClass "1" -- "0..*" SecondClass` | `second_classes.first_class_id` FK | one-to-many: the foreign key is on the "many" side |
-| _TODO_ | | |
-| _TODO_ | | |
+| class `Resident` | table `residents` | a class becomes a table; its name is plural and lower-case |
+| class `Technician` | table `technicians` | a class becomes a table; its name is plural and lower-case |
+| class `RepairRequest` | table `repair_requests` | a class becomes a table; its name is plural and lower-case |
+| class `RepairCategory` | table `repair_categories` | a class becomes a table; its name is plural and lower-case |
+| class `DormitoryLocation` | table `dormitory_locations` | a class becomes a table; its name is plural and lower-case |
+| `Resident "1" -- "0..*"` `RepairRequest` | `repair_requests.resident_id` FK | one-to-many: the foreign key is on the "many" side |
+| `Technician "0..1" -- "0..*"` `RepairRequest` | `repair_requests.technician_id` FK | one-to-many: the foreign key is on the "many" side; it can be nullable |
+| `RepairCategory "1" -- "0..*"` `RepairRequest` | `repair_requests.repair_category_id` FK | one-to-many: the foreign key is on the "many" side |
+| `DormitoryLocation "1" -- "0..*"` `RepairRequest` | `repair_requests.dormitory_location_id` FK | one-to-many: the foreign key is on the "many" side |
+| enumeration `RepairRequestStatus` | `repair_requests.status` | an enumeration becomes a text column with a fixed list of allowed values |
 
 **A rule the ERD cannot express — and where it will be enforced:**
 
-- _TODO_
+- A Resident can create a RepairRequest only for their own dormitory room or a shared dormitory area. This rule will be enforced in the application code when a request is created.
