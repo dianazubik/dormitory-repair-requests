@@ -10,3 +10,11 @@ One short entry per lab — a few honest lines are enough.
 | **What I asked** | I shared my system description, use case diagram code, and use case specification with ChatGPT. I asked it to help me complete Lab 1 and check my work according to the lab requirements. |
 | **What I accepted** | I accepted suggestions about defining two human actors (Resident and Technician), one external system (Messenger Bot), six use cases, the main use case specification, and the business rules. I checked the diagram by rendering it with PlantUML and reviewed the README files. |
 | **What I rejected, and why** | I did not add a separate Log in use case because authentication is not part of the main goal of this system. I focused on the repair request process instead. |
+## Lab 2 — 2026-12-05
+
+| Field | Content |
+|---|---|
+| Tool | ChatGPT |
+| What I asked | I shared my Lab 1 use case specification and asked ChatGPT to help me create and review the class diagram and ERD according to the lab requirements. |
+| What I accepted | I accepted suggestions about identifying five domain classes, defining their attributes and associations, checking multiplicities, creating database tables with primary and foreign keys, and preparing the mapping table between the class diagram and the ERD. I also used the suggested explanation of the business rule that cannot be enforced by keys. |
+| What I rejected, and why | I did not include unnecessary technical classes or attributes such as identifiers and foreign keys in the domain class diagram, because the methodology requires the class diagram to describe domain concepts rather than database or software implementation details. |
