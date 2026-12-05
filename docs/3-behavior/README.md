@@ -52,7 +52,7 @@ How it follows the use case:
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction L
 
     [*] --> Submitted : submit / save request
 
@@ -66,7 +66,8 @@ stateDiagram-v2
 
     Completed --> [*]
     Cancelled --> [*]
-```.
+```
+The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
 
 ## State-event table
 
