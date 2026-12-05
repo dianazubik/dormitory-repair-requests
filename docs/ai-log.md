@@ -26,3 +26,11 @@ One short entry per lab — a few honest lines are enough.
 | What I asked | I shared my Lab 1 use case specification, Lab 2 class diagram and the Lab 3 behavior models. I asked ChatGPT to review the sequence diagram, state machine, state-event table and tests according to the lab requirements. |
 | What I accepted | I accepted suggestions about checking the sequence of messages against the use case, verifying the five repair request states, checking all state-event combinations, and documenting a delayed completion event after cancellation. I also used the review to identify a missing representation of a repeated completion event in the state machine. |
 | What I rejected, and why | I did not add unnecessary transitions for events that should be rejected. I kept the existing repair request lifecycle and used the business rules from the previous lab to explain the allowed transitions. |
+## Lab 4 — 2026-12-05
+
+| Field | Content |
+|---|---|
+| Tool | ChatGPT |
+| What I asked | I asked ChatGPT to help me create and review the Structurizr DSL model and architecture diagrams. I also asked it to review the Lab 4 documentation and help complete the container responsibilities table and ADR-001. |
+| What I accepted | I accepted suggestions for describing the responsibilities of Web App, API and Database, as well as documenting the decision to enforce business rules in the API. I also checked whether the system context and container diagrams corresponded to my DSL model. |
+| What I rejected, and why | I did not reject any suggestions for this lab because the proposed descriptions and architecture decision matched my system requirements and business rules. |
