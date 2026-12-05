@@ -24,12 +24,12 @@ sequenceDiagram
         API->>DB: create repair request with status Submitted (step 3)
         DB-->>API: saved request and identifier
         API->>Bot: send new repair request notification (step 4)
-        Bot-->>API: notification result
-        alt Messenger Bot is unavailable
+        alt notification sent
+            Bot-->>API: notification sent
+        else Messenger Bot is unavailable
+            Bot-->>API: delivery failed
             API->>DB: record that notification was not sent
             DB-->>API: notification failure recorded
-        else notification sent
-            Note over API,Bot: Technician is notified
         end
         API-->>Web: 201 Created, with request identifier and status
         Web-->>Resident: confirms request creation (step 5)
