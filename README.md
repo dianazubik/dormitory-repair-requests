@@ -30,4 +30,5 @@ The rules of your subject area that the system must keep, whoever uses it.
 |---|---|
 | BR-1 | A resident can create a repair request only for their own dormitory room or a shared dormitory area. |
 | BR-2 | Only a technician can assign a repair request and change its status to In Progress or Completed. |
-
+| BR-3 | A repair request can be assigned only to an available technician. |
+| BR-4 | A resident can cancel their own repair request only while its status is Submitted or Assigned. |
