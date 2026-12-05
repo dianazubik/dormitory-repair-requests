@@ -64,7 +64,7 @@ stateDiagram-v2
 
     InProgress --> Completed : complete repair
 
-Completed --> Completed : complete repair / ignore duplicate event
+Completed --> Completed : duplicate completion / ignore
 Completed --> [*]
 Cancelled --> [*]
 ```
