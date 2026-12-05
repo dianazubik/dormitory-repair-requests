@@ -18,3 +18,11 @@ One short entry per lab — a few honest lines are enough.
 | What I asked | I shared my Lab 1 use case specification and asked ChatGPT to help me create and review the class diagram and ERD according to the lab requirements. |
 | What I accepted | I accepted suggestions about identifying five domain classes, defining their attributes and associations, checking multiplicities, creating database tables with primary and foreign keys, and preparing the mapping table between the class diagram and the ERD. I also used the suggested explanation of the business rule that cannot be enforced by keys. |
 | What I rejected, and why | I did not include unnecessary technical classes or attributes such as identifiers and foreign keys in the domain class diagram, because the methodology requires the class diagram to describe domain concepts rather than database or software implementation details. |
+## Lab 3 — 2026-12-05
+
+| Field | Content |
+|---|---|
+| Tool | ChatGPT |
+| What I asked | I shared my Lab 1 use case specification, Lab 2 class diagram and the Lab 3 behavior models. I asked ChatGPT to review the sequence diagram, state machine, state-event table and tests according to the lab requirements. |
+| What I accepted | I accepted suggestions about checking the sequence of messages against the use case, verifying the five repair request states, checking all state-event combinations, and documenting a delayed completion event after cancellation. I also used the review to identify a missing representation of a repeated completion event in the state machine. |
+| What I rejected, and why | I did not add unnecessary transitions for events that should be rejected. I kept the existing repair request lifecycle and used the business rules from the previous lab to explain the allowed transitions. |
