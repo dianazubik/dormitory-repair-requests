@@ -12,10 +12,12 @@ classDiagram
     }
 
     class Technician {
-        name
-        specialty
-        phone
+    name
+    specialty
+    phone
+    is_available : Boolean
     }
+    
 
     class RepairRequest {
         description
@@ -73,11 +75,12 @@ erDiagram
         text phone
     }
 
-    technicians {
-        integer id PK
-        text name
-        text specialty
-        text phone
+   technicians {
+    integer id PK
+    text name
+    text specialty
+    text phone
+    integer is_available
     }
 
     repair_categories {
@@ -110,6 +113,7 @@ erDiagram
 |---|---|---|
 | class `Resident` | table `residents` | a class becomes a table; its name is plural and lower-case |
 | class `Technician` | table `technicians` | a class becomes a table; its name is plural and lower-case |
+| `Technician.is_available` | `technicians.is_available` | a Boolean attribute is stored as an integer in SQLite: 1 means available, 0 means unavailable |
 | class `RepairRequest` | table `repair_requests` | a class becomes a table; its name is plural and lower-case |
 | class `RepairCategory` | table `repair_categories` | a class becomes a table; its name is plural and lower-case |
 | class `DormitoryLocation` | table `dormitory_locations` | a class becomes a table; its name is plural and lower-case |
