@@ -64,9 +64,9 @@ stateDiagram-v2
 
     InProgress --> Completed : complete repair
 
-    Completed : complete repair / ignore duplicate event
-    Completed --> [*]
-    Cancelled --> [*]
+Completed --> Completed : complete repair / ignore duplicate event
+Completed --> [*]
+Cancelled --> [*]
 ```
 The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
 
