@@ -48,22 +48,25 @@ How it follows the use case:
 | extension 2b: resident is not allowed at the location | second branch of `alt`: `403 Forbidden` |
 | extension 4a: Messenger Bot is unavailable | nested `alt`: notification failure is recorded in the database |
 
-## State machine: SecondClass
-
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+## State machine: RepairRequest
 
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
-```
 
-The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
+    [*] --> Submitted : submit / save request
+
+    Submitted --> Assigned : assign [technician is available]
+    Submitted --> Cancelled : cancel
+
+    Assigned --> InProgress : start repair
+    Assigned --> Cancelled : cancel
+
+    InProgress --> Completed : complete repair
+
+    Completed --> [*]
+    Cancelled --> [*]
+```.
 
 ## State-event table
 
