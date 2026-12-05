@@ -1,28 +1,38 @@
 # Lab 3 — Behavior
 
-## Sequence diagram: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
+## Sequence diagram: UC1 Submit Repair Request
 
 ```mermaid
 sequenceDiagram
-    actor User as Role One
+    actor Resident
     participant Web as Web App
     participant API
     participant DB as Database
+    participant Bot as Messenger Bot
 
-    User->>Web: do something
-    Web->>API: POST /things
-    API->>DB: read what the rule needs
-    DB-->>API: rows
-    alt the rule says no
-        API-->>Web: 409 Conflict, with the reason
-        Web-->>User: shows the reason
-    else it is allowed
-        API->>DB: insert the thing
-        DB-->>API: saved
-        API-->>Web: 201 Created, with the thing
-        Web-->>User: shows the result
+    Resident->>Web: submit repair details (step 1)
+    Web->>API: POST /repair-requests
+    API->>API: validate required information and location permission (step 2)
+
+    alt required information is missing or incorrect
+        API-->>Web: 400 Bad Request, with validation errors
+        Web-->>Resident: asks to correct the information
+    else resident is not allowed at the location
+        API-->>Web: 403 Forbidden, with the reason
+        Web-->>Resident: shows the reason
+    else information is valid and location is allowed
+        API->>DB: create repair request with status Submitted (step 3)
+        DB-->>API: saved request and identifier
+        API->>Bot: send new repair request notification (step 4)
+        Bot-->>API: notification result
+        alt Messenger Bot is unavailable
+            API->>DB: record that notification was not sent
+            DB-->>API: notification failure recorded
+        else notification sent
+            Note over API,Bot: Technician is notified
+        end
+        API-->>Web: 201 Created, with request identifier and status
+        Web-->>Resident: confirms request creation (step 5)
     end
 ```
 
@@ -30,8 +40,13 @@ How it follows the use case:
 
 | Use case | In the diagram |
 |---|---|
-| steps _TODO_ | _TODO: which messages_ |
-| extension _TODO_ | _TODO: which branch of `alt`_ |
+| steps 1–2: resident provides repair details; system validates information and location | `submit repair details`, `POST /repair-requests`, validation |
+| step 3: system creates the repair request with status Submitted | `create repair request with status Submitted` |
+| step 4: system sends notification to the technician | `send new repair request notification` |
+| step 5: system confirms creation and provides identifier and status | `201 Created`, `confirms request creation` |
+| extension 2a: required information is missing or incorrect | first branch of `alt`: `400 Bad Request` |
+| extension 2b: resident is not allowed at the location | second branch of `alt`: `403 Forbidden` |
+| extension 4a: Messenger Bot is unavailable | nested `alt`: notification failure is recorded in the database |
 
 ## State machine: SecondClass
 
