@@ -1,30 +1,31 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+
+workspace "Dormitory Repair Requests" "A system for managing repair requests in a student dormitory." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        resident = person "Resident" "Submits repair requests and views their status."
+        technician = person "Technician" "Views repair requests, assigns them and updates their status."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        dormitorySystem = softwareSystem "Dormitory Repair Requests" "A system for submitting, managing and tracking repair requests in a student dormitory." {
+            webApp = container "Web App" "The interface residents and technicians use to manage repair requests." "HTML, JavaScript" "Browser"
+            api = container "API" "Validates requests, applies business rules and manages repair request status." "Python"
+            database = container "Database" "Stores residents, technicians, repair requests, categories and locations." "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        messengerBot = softwareSystem "Messenger Bot" "Sends notifications about new repair requests and status changes." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        resident -> webApp "Submits repair requests and views their status"
+        technician -> webApp "Views and manages repair requests"
+        webApp -> api "Sends repair request operations" "JSON/HTTP"
+        api -> database "Reads and writes repair request data" "SQL"
+        api -> messengerBot "Sends repair request notifications" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext dormitorySystem "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container dormitorySystem "containers" {
             include *
             autolayout tb
         }
