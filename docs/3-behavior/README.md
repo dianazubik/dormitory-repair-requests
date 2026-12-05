@@ -71,26 +71,24 @@ The states are the values of the enumeration in the [class diagram](../2-structu
 
 ## State-event table
 
-Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
-error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
-No cell stays empty.
+Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state). No cell stays empty.
 
-| State \ Event | eventOne | eventTwo | eventThree |
-|---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
+| State \ Event | assign | start repair | complete repair | cancel |
+|---|---|---|---|---|
+| **Submitted** | → Assigned, if technician is available; else reject | reject | reject | → Cancelled |
+| **Assigned** | reject | → InProgress | reject | → Cancelled |
+| **InProgress** | reject | reject | → Completed | reject |
+| **Completed** | reject | reject | ignore | reject |
+| **Cancelled** | reject | reject |  reject | reject |
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
-
+| **F1** | Cancelled × complete repair | A technician may send a delayed completion event after a repair request has already been cancelled. | Reject the event and keep the request in the Cancelled state. No transition is added to the state machine. |
 ## Tests that follow from the model (optional now — you automate at least one in Lab 5)
 
 | Test | Events | Expected | Covers |
 |---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+| TC1 | assign, start repair, complete repair | Submitted → Assigned → InProgress → Completed | the main path |
+| TC2 | start repair while in Submitted | Request remains in Submitted; event is rejected | a "reject" cell |
