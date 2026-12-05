@@ -52,7 +52,7 @@ How it follows the use case:
 
 ```mermaid
 stateDiagram-v2
-    direction L
+    direction TB
 
     [*] --> Submitted : submit / save request
 
