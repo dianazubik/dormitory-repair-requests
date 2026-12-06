@@ -34,3 +34,11 @@ One short entry per lab — a few honest lines are enough.
 | What I asked | I asked ChatGPT to help me create and review the Structurizr DSL model and architecture diagrams. I also asked it to review the Lab 4 documentation and help complete the container responsibilities table and ADR-001. |
 | What I accepted | I accepted suggestions for describing the responsibilities of Web App, API and Database, as well as documenting the decision to enforce business rules in the API. I also checked whether the system context and container diagrams corresponded to my DSL model. |
 | What I rejected, and why | I did not reject any suggestions for this lab because the proposed descriptions and architecture decision matched my system requirements and business rules. |
+## Lab 5 — 2026-12-06
+
+| Field | Content |
+|---|---|
+| Tool | ChatGPT |
+| What I asked | I asked ChatGPT to help me implement the `UC1 Submit Repair Request` use case in Python. I requested assistance with writing the API, database operations, business logic and automated tests. I also asked ChatGPT to explain the code, check it against the models from Labs 1–4 and help me prepare the README documentation. |
+| What I accepted | I accepted suggestions for implementing request validation, resident permissions, technician availability checks and repair request state transitions. I also used ChatGPT's help to review and improve the code, check the automated tests, verify the API responses and confirm that data persisted in SQLite after restarting the server. |
+| What I rejected, and why | I did not implement a Web App or a real Messenger Bot integration because the current lab focuses on the API and database vertical slice. Instead, I kept the simulated notification and documented these limitations in the README. |
